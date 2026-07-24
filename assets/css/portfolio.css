@@ -861,6 +861,29 @@ html.dark .objective-mini h4 {
   margin-bottom: 0.75rem;
 }
 
+/* Upcoming / in-progress credential */
+.cert-card.cert-upcoming {
+  border-style: dashed;
+  position: relative;
+}
+
+.cert-upcoming-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+html.dark .cert-upcoming-badge {
+  background: #3b82f6;
+}
+
 /* Featured / highlighted credential */
 .cert-highlight {
   background: linear-gradient(
@@ -1002,6 +1025,9 @@ html.dark .cert-learned-list > li::marker {
   margin: 0.25rem 0 0 0;
   padding-left: 1.15rem;
   list-style: disc;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .cert-learned-sublist li {

@@ -60,6 +60,8 @@
       <nav id="site-nav-menu" class="site-nav-links" aria-label="Primary">
         <a href="about.html">About</a>
         <a href="projects.html">Projects &amp; Experience</a>
+        <a href="coursework.html">Coursework</a>
+        <a href="certifications.html">Certifications</a>
         <a href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand</a>
         <button type="button" class="btn-theme" onclick="toggleDarkMode()">Theme</button>
       </nav>
@@ -606,123 +608,24 @@
     <section class="section-block" aria-labelledby="cert-heading">
       <p class="section-label">Credentials</p>
       <h2 id="cert-heading" class="section-title">Certifications</h2>
+      <p class="text-sm u-muted max-w-3xl">
+        Industry and competitive credentials — including <strong>CompTIA Security+ (ce)</strong>, the Google Cybersecurity Certificate, National Cyber League, Qualys VMDR, AWS security and AI certifications, and the upcoming <strong>ISC2 CGRC</strong> (Governance, Risk &amp; Compliance) — now live on a dedicated page.
+      </p>
+      <p class="mt-3">
+        <a href="certifications.html" class="underline font-semibold link-accent">View all certifications &rarr;</a>
+      </p>
+    </section>
 
-      <div id="comptia-security-plus" class="cert-highlight">
-        <div class="cert-highlight-inner">
-          <img
-            src="assets/images/comptia-security-plus-certified.png"
-            width="160"
-            height="160"
-            class="cert-highlight-logo"
-            alt="CompTIA Security+ Certified Plus Series logo"
-          />
-          <div>
-            <span class="cert-highlight-badge">Featured credential</span>
-            <h3 class="font-heading">CompTIA Security+ (ce)</h3>
-            <p>
-              CompTIA Security+ is a vendor-neutral, ISO/ANSI-accredited certification that confirms foundational cybersecurity skills across threats, attacks, and vulnerabilities; architecture and design; implementation; operations and incident response; and governance, risk, and compliance. The <strong>Continuing Education (ce)</strong> program maintains the credential through ongoing professional development, supporting readiness for analyst-facing roles and reinforcing the hands-on experience documented elsewhere in this portfolio (competition, coursework, and institutional security work).
-            </p>
-            <div class="cert-highlight-actions">
-              <a class="cert-pdf-link" href="assets/docs/CompTIA-Security-Plus-ce-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF)</a>
-              <span class="text-xs u-muted">Issued by CompTIA · 2026 · Continuing Education (ce) · PDF hosted in this portfolio</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cert-learned">
-          <h4 class="cert-learned-title">What I Learned</h4>
-          <ol class="cert-learned-list">
-            <li>
-              <span class="cert-learned-topic">Security foundations</span>
-              <ul class="cert-learned-sublist">
-                <li>The CIA Triad (Confidentiality, Integrity, Availability) as the anchor for every security decision.</li>
-                <li>How risk, threats, vulnerabilities, and impact interact in real environments.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Identity &amp; access management</span>
-              <ul class="cert-learned-sublist">
-                <li>Strong authentication models: MFA, SSO, federation, biometrics, and smart cards.</li>
-                <li>Authorization frameworks: RBAC, ABAC, MAC, DAC.</li>
-                <li>Why least privilege and privilege auditing prevent lateral movement.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Network security</span>
-              <ul class="cert-learned-sublist">
-                <li>Secure network design: DMZs, VLANs, jump servers, VPNs, zero trust.</li>
-                <li>Defensive tools: firewalls, NIDS/NIPS, proxies, UTMs, WAFs.</li>
-                <li>Attack patterns: MITM, DDoS, replay, spoofing, scanning, beaconing.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Threats, attacks &amp; vulnerabilities</span>
-              <ul class="cert-learned-sublist">
-                <li>Malware families: ransomware, trojans, rootkits, fileless malware.</li>
-                <li>Social engineering: phishing, vishing, pretexting, tailgating.</li>
-                <li>Application vulnerabilities: SQLi, XSS, CSRF, insecure deserialization.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Secure architecture &amp; design</span>
-              <ul class="cert-learned-sublist">
-                <li>Hardening systems: patching, secure baselines, configuration management.</li>
-                <li>Virtualization &amp; cloud security: IaaS/PaaS/SaaS, shared responsibility, container security.</li>
-                <li>Cryptography basics: hashing, encryption, TLS, PKI, certificates.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Incident response &amp; forensics</span>
-              <ul class="cert-learned-sublist">
-                <li>The IR lifecycle: Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned.</li>
-                <li>Evidence handling: chain of custody, volatile vs non-volatile data, forensic imaging.</li>
-                <li>Log analysis fundamentals: auth.log, network logs, SIEM correlation.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="cert-learned-topic">Governance, risk &amp; compliance</span>
-              <ul class="cert-learned-sublist">
-                <li>Policies: acceptable use, data classification, change management, onboarding/offboarding.</li>
-                <li>Frameworks: NIST, ISO 27001, CIS Controls.</li>
-                <li>Legal/ethical considerations: PII, GDPR, HIPAA, PCI-DSS.</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="cert-grid">
-        <div class="cert-card">
-          <img src="assets/images/Screenshot 2024-11-20 004035.png" alt="Google Cybersecurity Certificate" />
-          <h4 class="text-base font-heading text-accent">Google Cybersecurity Certificate</h4>
-          <p class="text-sm u-muted">2023-2024 · Google / Coursera</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/images/NCL%20Cert.png" alt="National Cyber League" />
-          <h4 class="text-base font-heading text-accent">National Cyber League</h4>
-          <p class="text-sm u-muted">Fall 2024</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/images/Qualys.jpg" alt="Qualys Vulnerability Management, Detection and Response" />
-          <h4 class="text-base font-heading text-accent">Qualys Vulnerability Management, Detection and Response</h4>
-          <p class="text-sm u-muted">2025 · Qualys</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/images/AWS-Security.png" alt="AWS Security Fundamentals" />
-          <h4 class="text-base font-heading text-accent">AWS Security Fundamentals</h4>
-          <p class="text-sm u-muted">2025 · Amazon Web Services</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/images/AI Security.png" alt="AI Security on AWS" />
-          <h4 class="text-base font-heading text-accent">AI Security on AWS</h4>
-          <p class="text-sm u-muted">2025 · Amazon Web Services</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/images/Building Generative AI Solutions.jpg" alt="Building Generative AI Solutions using AWS" />
-          <h4 class="text-base font-heading text-accent">Building Generative AI Solutions using AWS</h4>
-          <p class="text-sm u-muted">2025 · Amazon Web Services</p>
-        </div>
-      </div>
+    <!-- Coursework -->
+    <section class="section-block" aria-labelledby="coursework-heading">
+      <p class="section-label">Academic</p>
+      <h2 id="coursework-heading" class="section-title">Coursework</h2>
+      <p class="text-sm u-muted max-w-3xl">
+        Cybersecurity coursework spanning <strong>Cybersecurity Fundamentals</strong>, <strong>Digital Forensics</strong>, and <strong>Network Forensics</strong> — with hands-on work in tools like FTK Imager, Wireshark/TShark, SIFT Workstation, SOF-ELK, and more.
+      </p>
+      <p class="mt-3">
+        <a href="coursework.html" class="underline font-semibold link-accent">View all coursework &rarr;</a>
+      </p>
     </section>
 
   </main>

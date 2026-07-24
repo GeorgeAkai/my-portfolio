@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="George Akai's cybersecurity coursework: Cybersecurity Fundamentals, Digital Forensics, and Network Forensics — vulnerability assessment, risk management, registry and cloud forensics, FTK Imager, Wireshark/TShark, IDS/IPS, and timeline reconstruction." />
+  <meta property="og:title" content="George Akai | Coursework" />
+  <meta property="og:description" content="Cybersecurity coursework across fundamentals, digital forensics, and network forensics." />
+  <meta property="og:type" content="website" />
+  <title>George Akai | Coursework</title>
+  <link rel="icon" href="assets/images/9004738_lock_security_padlock_secure_icon.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark") html.classList.add("dark");
+      else if (saved === "light") html.classList.remove("dark");
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        html.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else html.classList.remove("dark");
+    })();
+    function toggleDarkMode() {
+      var html = document.documentElement;
+      var dark = html.classList.toggle("dark");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    function downloadPortfolioPDF() {
+      var html = document.documentElement;
+      var wasDark = html.classList.contains("dark");
+      if (wasDark) html.classList.remove("dark");
+      function restore() {
+        if (wasDark) html.classList.add("dark");
+        window.removeEventListener("afterprint", restore);
+      }
+      window.addEventListener("afterprint", restore);
+      setTimeout(function () { window.print(); }, 60);
+    }
+    function openModal(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("imgModal").classList.remove("hidden");
+      document.getElementById("imgModal").classList.add("flex");
+    }
+    function closeModal() {
+      document.getElementById("imgModal").classList.add("hidden");
+      document.getElementById("imgModal").classList.remove("flex");
+    }
+  </script>
+</head>
+<body class="portfolio-body min-h-screen">
+  <header class="site-topbar sticky top-0 z-50">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="about.html">George Akai</a>
+      <button type="button" class="site-nav__toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Open menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="site-nav-menu" class="site-nav-links" aria-label="Primary">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects &amp; Experience</a>
+        <a href="coursework.html" aria-current="page">Coursework</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand</a>
+        <button type="button" class="btn-theme" onclick="toggleDarkMode()">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-header-strip">
+    <div class="site-header-inner">
+      <div class="site-header-grid">
+        <img src="assets/images/20250807-GeorgeAkai-JH-024.JPG" alt="George Akai" class="site-header-photo" width="256" height="256" />
+        <div>
+          <h1 class="page-title-h1 font-heading mb-1">George Akai</h1>
+          <p class="site-header-titles">Cybersecurity Analyst &middot; Software Developer &middot; AI Solutions Developer</p>
+          <p class="site-header-uni">AI Solutions &nbsp;&middot;&nbsp; Cybersecurity &nbsp;&middot;&nbsp; Full-Stack Engineering &nbsp;&middot;&nbsp; Certifications</p>
+          <p class="site-header-uni">B.S. Computer Information Systems &amp; Cybersecurity &nbsp;&middot;&nbsp; California State University, Chico &nbsp;&middot;&nbsp; 2026</p>
+          <div class="site-header-links">
+            <a class="btn-outline-academic" href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand Page</a>
+            <a class="btn-outline-academic" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-outline-academic" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn-outline-academic" href="mailto:georgeakaing@gmail.com">Email</a>
+            <a class="btn-outline-academic" href="assets/docs/GeorgeNResume.pdf" download="GeorgeNResume.pdf">Resume (PDF)</a>
+            <button type="button" id="print-pdf-btn" class="btn-outline-academic" onclick="downloadPortfolioPDF()">Download Portfolio PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="content-wrap">
+    <p class="text-sm max-w-3xl mb-8 u-muted intro-lede no-rm">
+      Cybersecurity coursework from my B.S. in Computer Information Systems &amp; Cybersecurity at California State University, Chico — spanning security fundamentals, digital forensics, and network forensics, with hands-on work in industry-standard tools.
+      For applied projects and lab work, see
+      <a href="projects.html" class="underline link-accent">Projects &amp; Experience</a>.
+    </p>
+
+    <!-- Cybersecurity Coursework -->
+    <section class="section-block" aria-labelledby="coursework-heading">
+      <p class="section-label">Academic</p>
+      <h2 id="coursework-heading" class="section-title">Cybersecurity Coursework</h2>
+
+      <div class="cert-learned">
+        <h3 class="cert-learned-title">Cybersecurity Fundamentals</h3>
+        <p class="text-sm u-muted mb-3">Core offensive and defensive concepts, from assessing risk to gaining and understanding access.</p>
+        <ul class="cert-learned-sublist">
+          <li>Vulnerability assessment and scanning methodology.</li>
+          <li>Risk management: identifying, prioritizing, and mitigating risk.</li>
+          <li>Password cracking techniques and credential security.</li>
+          <li>Encryption fundamentals: hashing, symmetric/asymmetric cryptography.</li>
+          <li>Introduction to network traffic analysis.</li>
+          <li>Enumeration and exploitation of target systems.</li>
+        </ul>
+      </div>
+
+      <div class="cert-learned">
+        <h3 class="cert-learned-title">Digital Forensics</h3>
+        <p class="text-sm u-muted mb-3">Acquiring and analyzing host and cloud artifacts to reconstruct evidence.</p>
+        <ul class="cert-learned-sublist">
+          <li>Registry forensics and supporting tools.</li>
+          <li>Cloud forensics and remote artifact analysis.</li>
+          <li>Artifact acquisition and preservation.</li>
+          <li>FTK Imager for forensic imaging.</li>
+          <li>Hindsight for browser and web artifact analysis.</li>
+        </ul>
+      </div>
+
+      <div class="cert-learned">
+        <h3 class="cert-learned-title">Network Forensics</h3>
+        <p class="text-sm u-muted mb-3">Capturing, monitoring, and correlating network activity across defensive tooling.</p>
+        <ul class="cert-learned-sublist">
+          <li>SIFT Workstation for forensic investigation.</li>
+          <li>TShark and Wireshark for packet capture and analysis.</li>
+          <li>SOF-ELK for log aggregation and visualization.</li>
+          <li>IDS/IPS concepts and deployment.</li>
+          <li>Firewalls and network topology design.</li>
+          <li>tcpdump for command-line packet capture.</li>
+          <li>NetFlow for network flow analysis.</li>
+          <li>Timeline reconstruction and log correlation.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="imgModal" class="modal-backdrop fixed inset-0 hidden justify-center items-center z-50" onclick="closeModal()">
+    <span class="absolute top-6 right-8 text-white text-4xl font-bold cursor-pointer z-10" onclick="event.stopPropagation(); closeModal();">&times;</span>
+    <img id="modalImg" class="modal-img-academic" alt="" onclick="event.stopPropagation();" />
+  </div>
+
+  <footer class="site-footer">
+    <p>Last updated: July 2026</p>
+    <p class="motto"><strong>George Akai</strong>: What can I do today to make another person&apos;s day better? Smile, perhaps...</p>
+    <p class="text-xs mt-2 u-muted">George Akai &nbsp;&middot;&nbsp; georgeakaing@gmail.com &nbsp;&middot;&nbsp; Coursework</p>
+  </footer>
+
+  <script src="assets/js/mobile-nav.js" defer></script>
+  <script src="assets/js/project-card-toggle.js" defer></script>
+  <script src="assets/js/read-more.js" defer></script>
+</body>
+</html>
