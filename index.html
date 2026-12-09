@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="George Akai: Cybersecurity Analyst, Software Developer, and AI Solutions Developer. CompTIA Security+, security operations, Django, React, and applied AI on AWS Bedrock." />
+  <meta property="og:title" content="George Akai | Cybersecurity Analyst &amp; Software Developer" />
+  <meta property="og:description" content="I secure systems and build software, across security operations, full-stack development and applied AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/george-hero.jpg" />
+  <title>George Akai | Cybersecurity Analyst &amp; Software Developer</title>
+  <link rel="icon" href="assets/images/9004738_lock_security_padlock_secure_icon.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark") html.classList.add("dark");
+      else if (saved === "light") html.classList.remove("dark");
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        html.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else html.classList.remove("dark");
+    })();
+    function syncThemeSwitch() {
+      var dark = document.documentElement.classList.contains("dark");
+      document.querySelectorAll(".theme-switch").forEach(function (b) {
+        b.setAttribute("aria-checked", dark ? "true" : "false");
+      });
+    }
+    function toggleDarkMode() {
+      var html = document.documentElement;
+      var dark = html.classList.toggle("dark");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      syncThemeSwitch();
+    }
+    document.addEventListener("DOMContentLoaded", syncThemeSwitch);
+  </script>
+</head>
+<body class="portfolio-body min-h-screen">
+  <header class="site-topbar sticky top-0 z-50">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="index.html"><span class="brand-code" aria-hidden="true">&lt;/&gt;</span>George Akai</a>
+      <button type="button" class="site-nav__toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Open menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="site-nav-menu" class="site-nav-links" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects &amp; Experience</a>
+        <a href="coursework.html">Coursework</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer">Tech Consulting</a>
+      </nav>
+      <button type="button" class="btn-theme theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" onclick="toggleDarkMode()">
+        <span class="theme-switch__track" aria-hidden="true">
+          <span class="theme-switch__thumb">
+            <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+            <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
+          </span>
+        </span>
+        <span class="theme-switch__label theme-switch__label--light" aria-hidden="true">Light mode</span>
+        <span class="theme-switch__label theme-switch__label--dark" aria-hidden="true">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="lp-hero" aria-labelledby="hero-name">
+    <div class="lp-wrap lp-hero__grid">
+      <div>
+        <span class="lp-status"><span class="lp-status__dot" aria-hidden="true"></span>Open to cybersecurity, software &amp; AI roles</span>
+        <p class="lp-hero__hi">Hi, I'm</p>
+        <h1 id="hero-name" class="lp-hero__name">George <span>Akai</span></h1>
+        <p class="lp-hero__lede">I secure systems and build software. I work across security operations, full-stack development and applied AI, turning real problems into reliable, secure solutions.</p>
+        <div class="lp-roles">
+          <span class="lp-role">🛡️ Cybersecurity Analyst</span>
+          <span class="lp-role">💻 Software Developer</span>
+          <span class="lp-role">🤖 AI Solutions Developer</span>
+        </div>
+        <div class="lp-ctas">
+          <a class="lp-btn lp-btn--primary" href="projects.html">Explore My Work
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="lp-btn lp-btn--ghost" href="#contact">✉ Contact Me</a>
+          <a class="lp-btn lp-btn--ghost" href="assets/docs/GeorgeAkaiResume.pdf" download="GeorgeAkaiResume.pdf">Resume (PDF)</a>
+        </div>
+        <div class="lp-connect">
+          <span class="lp-connect__label">Connect with me</span>
+          <a class="lp-social" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.530 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.020.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a class="lp-social" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.150zM4.75 13.4V6.2H2.4v7.2h2.35zM3.58 5.22c.82 0 1.33-.55 1.33-1.23-.02-.7-.51-1.23-1.32-1.23S2.25 3.29 2.25 3.99c0 .68.51 1.23 1.31 1.23h.02zM13.6 13.4V9.27c0-2.21-1.18-3.24-2.76-3.24-1.27 0-1.84.7-2.16 1.19V6.2H6.33c.03.67 0 7.2 0 7.2h2.35V9.38c0-.21.02-.43.08-.58.17-.43.56-.87 1.21-.87.85 0 1.2.65 1.2 1.61v3.86h2.43z"/></svg>
+          </a>
+          <a class="lp-social" href="mailto:georgeakaing@gmail.com" aria-label="Email">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>
+          </a>
+          <a class="lp-social" href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer" aria-label="Tech consulting website">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lp-hero__media">
+        <div class="lp-hero__frame">
+          <img src="assets/images/george-hero.jpg" alt="George Akai leaning on a row of Windows 11 desktop towers he deployed at Chico State" width="1400" height="931" fetchpriority="high" />
+        </div>
+        <div class="lp-badge lp-badge--code" aria-hidden="true">{ }</div>
+        <div class="lp-badge lp-badge--tl">
+          <span class="lp-badge__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0 1.5 2.5v5C1.5 11.6 4.3 15 8 16c3.7-1 6.5-4.4 6.5-8.5v-5L8 0zm-1 11.2L3.8 8l1.1-1.1L7 9l4.1-4.1L12.2 6 7 11.2z"/></svg>
+          </span>
+          <div><strong>Security+</strong><small>CompTIA certified</small></div>
+        </div>
+        <div class="lp-badge lp-badge--br">
+          <span class="lp-badge__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1.5" y="2" width="13" height="9" rx="1.2"/><path d="M5.5 14h5M8 11v3"/></svg>
+          </span>
+          <div><strong>300+ PCs</strong><small>deployed early</small></div>
+        </div>
+        <div class="lp-badge lp-badge--bl">
+          <span class="lp-badge__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M12.5 6.6A4.5 4.5 0 0 0 4 5.5 3.5 3.5 0 0 0 4.5 12.5h7.5a3 3 0 0 0 .5-5.9z"/></svg>
+          </span>
+          <div><strong>AWS Bedrock</strong><small>AI solutions</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="lp-main">
+    <!-- ============ ABOUT ============ -->
+    <section class="lp-section lp-wrap" aria-labelledby="about-heading">
+      <div class="lp-about">
+        <div class="lp-about__photo">
+          <img src="assets/images/george-about.jpg" alt="Portrait of George Akai" width="800" height="800" loading="lazy" />
+        </div>
+        <div class="lp-about__text">
+          <span class="lp-eyebrow">About me</span>
+          <h2 id="about-heading" class="lp-h2">Get to know me!</h2>
+          <p>CompTIA Security+ certified cybersecurity analyst and software developer. I've run campus security operations, from Qualys VMDR reporting and RBAC access reviews to CISA advisory monitoring, and I ship production Django and React apps on AWS, plus AI-assisted forensics tooling.</p>
+          <ul class="lp-facts">
+            <li><span aria-hidden="true">👤</span><span class="k">Name</span><span class="v">George Akai</span></li>
+            <li><span aria-hidden="true">🎓</span><span class="k">Degree</span><span class="v">B.S. CIS &amp; Cybersecurity, Chico State '26</span></li>
+            <li><span aria-hidden="true">🏅</span><span class="k">Honors</span><span class="v">Dean's List, Fall 2025</span></li>
+            <li><span aria-hidden="true">✉️</span><span class="k">Email</span><span class="v"><a href="mailto:georgeakaing@gmail.com">georgeakaing@gmail.com</a></span></li>
+            <li><span aria-hidden="true">🧭</span><span class="k">Focus</span><span class="v">Forensics · Vuln mgmt · SOC + AI</span></li>
+          </ul>
+        </div>
+        <div class="lp-stats">
+          <div class="lp-stat lp-stat--filled">
+            <div class="lp-stat__num">300+</div>
+            <div class="lp-stat__label">Windows 11 PCs deployed</div>
+            <span class="lp-stat__icon" aria-hidden="true">🖥️</span>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat__num">15%</div>
+            <div class="lp-stat__label">Faster vuln remediation</div>
+            <span class="lp-stat__icon" aria-hidden="true">⚡</span>
+          </div>
+          <div class="lp-stat">
+            <div class="lp-stat__num">6</div>
+            <div class="lp-stat__label">Certifications &amp; programs</div>
+            <span class="lp-stat__icon" aria-hidden="true">🏆</span>
+          </div>
+          <div class="lp-stat lp-stat--filled">
+            <div class="lp-stat__num">10+</div>
+            <div class="lp-stat__label">Projects &amp; lab builds</div>
+            <span class="lp-stat__icon" aria-hidden="true">🧩</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="lp-section lp-wrap lp-center" aria-labelledby="skills-heading">
+      <span class="lp-eyebrow">My skills</span>
+      <h2 id="skills-heading" class="lp-h2">Technologies I Work With</h2>
+      <div class="lp-underline" aria-hidden="true"></div>
+      <ul class="lp-tech">
+        <li class="lp-tech__item"><img src="assets/images/tech/python-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Python</span></li>
+        <li class="lp-tech__item"><img class="invert-dark" src="assets/images/tech/django-plain.svg" alt="" width="40" height="40" loading="lazy" /><span>Django</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/react-original.svg" alt="" width="40" height="40" loading="lazy" /><span>React</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/javascript-original.svg" alt="" width="40" height="40" loading="lazy" /><span>JavaScript</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/nodejs-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Node.js</span></li>
+        <li class="lp-tech__item"><img class="invert-dark" src="assets/images/tech/amazonwebservices-original.svg" alt="" width="40" height="40" loading="lazy" /><span>AWS Bedrock / S3</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/linux-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Linux</span></li>
+        <li class="lp-tech__item"><img class="invert-full-dark" src="assets/images/tech/bash-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Shell Scripting</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/azuresqldatabase-original.svg" alt="" width="40" height="40" loading="lazy" /><span>SQL</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/wireshark.svg" alt="" width="40" height="40" loading="lazy" /><span>Wireshark</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/qualys.svg" alt="" width="40" height="40" loading="lazy" /><span>Qualys VMDR</span></li>
+        <li class="lp-tech__item"><img class="is-rounded" src="assets/images/tech/wazuh.png" alt="" width="40" height="40" loading="lazy" /><span>Wazuh SIEM</span></li>
+        <li class="lp-tech__item"><img class="is-rounded" src="assets/images/tech/suricata.png" alt="" width="40" height="40" loading="lazy" /><span>Suricata IDS</span></li>
+        <li class="lp-tech__item"><img class="is-rounded" src="assets/images/tech/sans-dfir.png" alt="" width="40" height="40" loading="lazy" /><span>SIFT / KAPE</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/git-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Git &amp; GitHub</span></li>
+        <li class="lp-tech__item"><img src="assets/images/tech/windows11-original.svg" alt="" width="40" height="40" loading="lazy" /><span>Windows / MDT</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ FEATURED PROJECTS ============ -->
+    <section class="lp-section lp-wrap" aria-labelledby="work-heading">
+      <div class="lp-section-head">
+        <div>
+          <span class="lp-eyebrow">Featured projects</span>
+          <h2 id="work-heading" class="lp-h2">Some of My Recent Work</h2>
+        </div>
+        <a class="lp-pill-link" href="projects.html">View All Projects &rarr;</a>
+      </div>
+      <div class="lp-projects">
+        <a class="lp-card lp-project" href="projects.html#akihlee">
+          <div class="lp-project__thumb"><img src="assets/images/akihlee-landing.png" alt="Akihlee landing page with a mobile cash-flow dashboard" loading="lazy" /></div>
+          <div class="lp-project__body">
+            <h3>Akihlee: AI CFO for SMBs</h3>
+            <p>Enterprise SaaS that pulls receipts and invoices from email, chat and paper, structures them with OCR and AI vision, and gives owners an AI CFO for real-time financial visibility.</p>
+            <div class="lp-project__foot">
+              <div class="lp-tags"><span class="lp-tag">SaaS</span><span class="lp-tag">OCR</span><span class="lp-tag">AI Vision</span></div>
+              <span class="lp-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+            </div>
+          </div>
+        </a>
+        <a class="lp-card lp-project" href="projects.html#forensics-agent">
+          <div class="lp-project__thumb"><img src="assets/images/forensics-agent.png" alt="Forensics Agent investigation dashboard" loading="lazy" /></div>
+          <div class="lp-project__body">
+            <h3>Forensics Agent (Capstone)</h3>
+            <p>Full-stack platform that automates artifact extraction from forensic acquisitions, stores it in S3, and uses a RAG AI agent to build timelines, reports and answers for analysts.</p>
+            <div class="lp-project__foot">
+              <div class="lp-tags"><span class="lp-tag">Django REST</span><span class="lp-tag">React</span><span class="lp-tag">Bedrock</span></div>
+              <span class="lp-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+            </div>
+          </div>
+        </a>
+        <a class="lp-card lp-project" href="projects.html#kenrish-django">
+          <div class="lp-project__thumb"><img src="assets/images/kenrish-landing.png" alt="Kenrish Collection storefront landing page" loading="lazy" /></div>
+          <div class="lp-project__body">
+            <h3>Kenrish Collection IMS</h3>
+            <p>Responsive full-stack inventory system for a boutique: real-time stock, sales and financials, plus a RAG chatbot that answers customer questions.</p>
+            <div class="lp-project__foot">
+              <div class="lp-tags"><span class="lp-tag">React</span><span class="lp-tag">Django</span><span class="lp-tag">RAG</span></div>
+              <span class="lp-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ HIGHLIGHTS + BACKGROUND ============ -->
+    <section class="lp-section lp-wrap">
+      <div class="lp-two">
+        <div aria-labelledby="highlights-heading">
+          <span class="lp-eyebrow">Achievements</span>
+          <h2 id="highlights-heading" class="lp-h2">Highlights</h2>
+          <div class="lp-card lp-panel">
+            <div class="lp-highlight">
+              <span class="lp-highlight__icon" aria-hidden="true">🚀</span>
+              <div><h3>PCaaS Rollout, Two Weeks Early</h3><p>Imaged and deployed 300+ Windows 11 PCs across Chico State with MDT.</p></div>
+            </div>
+            <div class="lp-highlight">
+              <span class="lp-highlight__icon" aria-hidden="true">🛡️</span>
+              <div><h3>15% Faster Remediation</h3><p>Qualys VMDR reporting and follow-up at the Chico State Information Security Office.</p></div>
+            </div>
+            <div class="lp-highlight">
+              <span class="lp-highlight__icon" aria-hidden="true">🤖</span>
+              <div><h3>Cal Poly AI Summer Camp</h3><p>Built a RAG assistant on AWS Bedrock for Humboldt with team Humboldt Helpers.</p></div>
+            </div>
+            <div class="lp-highlight">
+              <span class="lp-highlight__icon" aria-hidden="true">🏁</span>
+              <div><h3>National Cyber League</h3><p>Fall 2024: OSINT, crypto, network analysis and password-cracking challenges.</p></div>
+            </div>
+          </div>
+        </div>
+        <div aria-labelledby="background-heading">
+          <span class="lp-eyebrow">Education &amp; credentials</span>
+          <h2 id="background-heading" class="lp-h2">Background</h2>
+          <div class="lp-card lp-timeline">
+            <div class="lp-tl-item">
+              <h3>B.S. Computer Information Systems &amp; Cybersecurity</h3>
+              <p>California State University, Chico · 2021 – 2026</p>
+              <span class="lp-tl-badge">Dean's List · Fall 2025</span>
+            </div>
+            <div class="lp-tl-item">
+              <h3>A.S. Computer Information Systems</h3>
+              <p>Butte Community College · 2022 – 2024</p>
+              <span class="lp-tl-badge">Honor Student · Fall 2022</span>
+            </div>
+            <div class="lp-tl-item">
+              <h3>CompTIA Security+ (CE)</h3>
+              <p>Plus Qualys VMDR, AWS Security &amp; GenAI, Google Cybersecurity</p>
+            </div>
+            <div class="lp-tl-item">
+              <h3>ISC2 CGRC</h3>
+              <p>Governance, Risk &amp; Compliance</p>
+              <span class="lp-tl-badge lp-tl-badge--progress">In progress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOMMENDATIONS ============ -->
+    <section class="lp-section lp-wrap lp-center" aria-labelledby="quotes-heading">
+      <span class="lp-eyebrow">Recommendations</span>
+      <h2 id="quotes-heading" class="lp-h2">What Colleagues Say</h2>
+      <div class="lp-underline" aria-hidden="true"></div>
+      <div class="lp-quotes" style="text-align:left">
+        <figure class="lp-card lp-quote">
+          <div class="lp-quote__mark" aria-hidden="true">&ldquo;</div>
+          <blockquote>He was instrumental in deploying 300+ new computers across campus labs... demonstrating his ability to quickly pick up projects and make them his own.</blockquote>
+          <figcaption>
+            <span class="lp-avatar" aria-hidden="true">KB</span>
+            <div><strong>Keith Bruce</strong><span>Desktop Engineer, Chico State IT Support Services</span></div>
+          </figcaption>
+        </figure>
+        <figure class="lp-card lp-quote">
+          <div class="lp-quote__mark" aria-hidden="true">&ldquo;</div>
+          <blockquote>Reliable, professional, and easy to work with. He works constructively with others, responds calmly when issues arise, and remains focused on practical solutions.</blockquote>
+          <figcaption>
+            <span class="lp-avatar lp-avatar--dark" aria-hidden="true">OO</span>
+            <div><strong>Obioha Ogbonna, M.S., CISM</strong><span>Information Security Risk Auditor</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <a class="lp-text-link" href="about.html#recommendations">Read the full letters &rarr;</a>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="lp-section lp-wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="lp-contact">
+        <div>
+          <span class="lp-eyebrow">Let's connect</span>
+          <h2 id="contact-heading">Have a role or project in mind?</h2>
+          <p class="lp-contact__lede">Open to cybersecurity analyst, software engineering and AI-adjacent roles. Let's build something secure together.</p>
+          <div class="lp-contact__list">
+            <a href="mailto:georgeakaing@gmail.com"><span class="ico" aria-hidden="true">✉️</span>georgeakaing@gmail.com</a>
+            <a href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.75 13.4V6.2H2.4v7.2h2.35zM3.58 5.22c.82 0 1.33-.55 1.33-1.23-.02-.7-.51-1.23-1.32-1.23S2.25 3.29 2.25 3.99c0 .68.51 1.23 1.31 1.23h.02zM13.6 13.4V9.27c0-2.21-1.18-3.24-2.76-3.24-1.27 0-1.84.7-2.16 1.19V6.2H6.33c.03.67 0 7.2 0 7.2h2.35V9.38c0-.21.02-.43.08-.58.17-.43.56-.87 1.21-.87.85 0 1.2.65 1.2 1.61v3.86h2.43z"/></svg></span>LinkedIn</a>
+            <a href="assets/docs/GeorgeAkaiResume.pdf" download="GeorgeAkaiResume.pdf"><span class="ico" aria-hidden="true">📄</span>Resume (PDF)</a>
+          </div>
+        </div>
+        <form class="lp-form" id="contact-form" novalidate>
+          <div class="lp-form__row">
+            <label class="visually-hidden" for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+            <label class="visually-hidden" for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" placeholder="Your email" autocomplete="email" required />
+          </div>
+          <label class="visually-hidden" for="cf-subject">Subject</label>
+          <input id="cf-subject" name="subject" type="text" placeholder="Subject" />
+          <label class="visually-hidden" for="cf-message">Your message</label>
+          <textarea id="cf-message" name="message" placeholder="Your message" required></textarea>
+          <button type="submit" class="lp-btn lp-btn--primary">Send Message &rarr;</button>
+          <p class="lp-form__note">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap lp-footer__inner">
+      <a class="lp-footer__brand" href="index.html"><span class="brand-code" aria-hidden="true">&lt;/&gt;</span>George Akai</a>
+      <nav aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="coursework.html">Coursework</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <p class="motto">What can I do today to make another person&apos;s life better? Smile, perhaps...</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/mobile-nav.js" defer></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target;
+      if (!f.reportValidity()) return;
+      var el = f.elements; var name = el.name.value.trim();
+      var subject = el.subject.value.trim() || "Hello from your portfolio";
+      var body = el.message.value.trim() + "\n\n— " + name + " (" + el.email.value.trim() + ")";
+      window.location.href = "mailto:georgeakaing@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
