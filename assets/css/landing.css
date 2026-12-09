@@ -404,42 +404,14 @@ html.dark .lp-eyebrow {
   align-items: center;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .lp-about {
-    grid-template-columns: 0.8fr 1.1fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
   }
 }
 
-@media (min-width: 640px) and (max-width: 959px) {
-  .lp-about {
-    grid-template-columns: 1fr 1.3fr;
-  }
-  .lp-stats {
-    grid-column: 1 / -1;
-  }
-}
-
-.lp-about__photo {
-  border-radius: 20px;
-  padding: 6px;
-  background: var(--navy-800);
-  box-shadow: var(--shadow-lg);
-}
-
-html.dark .lp-about__photo {
-  background: linear-gradient(145deg, #1f2937, #0b1220);
-  border: 1px solid var(--border);
-}
-
-.lp-about__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 15px;
-}
-
-.lp-about__text p {
+html.dark .lp-about__text p {
   color: var(--muted);
   line-height: 1.75;
   margin: 1rem 0 1.25rem;
@@ -1064,13 +1036,7 @@ html.dark .lp-tech__item img.invert-full-dark {
 }
 
 @media (max-width: 639px) {
-  .lp-about__photo {
-    max-width: 20rem;
-    margin: 0 auto;
-  }
-}
-
-.site-nav-links a[aria-current="page"] {
+  .site-nav-links a[aria-current="page"] {
   border-bottom-color: rgba(255, 255, 255, 0.85);
 }
 
