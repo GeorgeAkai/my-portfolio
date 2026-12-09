@@ -22,11 +22,19 @@
         localStorage.setItem("theme", "dark");
       } else html.classList.remove("dark");
     })();
+    function syncThemeSwitch() {
+      var dark = document.documentElement.classList.contains("dark");
+      document.querySelectorAll(".theme-switch").forEach(function (b) {
+        b.setAttribute("aria-checked", dark ? "true" : "false");
+      });
+    }
     function toggleDarkMode() {
       var html = document.documentElement;
       var dark = html.classList.toggle("dark");
       localStorage.setItem("theme", dark ? "dark" : "light");
+      syncThemeSwitch();
     }
+    document.addEventListener("DOMContentLoaded", syncThemeSwitch);
     function downloadPortfolioPDF() {
       var html = document.documentElement;
       var wasDark = html.classList.contains("dark");
@@ -52,7 +60,7 @@
 <body class="portfolio-body min-h-screen">
   <header class="site-topbar sticky top-0 z-50">
     <div class="site-nav-inner">
-      <a class="site-brand" href="about.html">George Akai</a>
+      <a class="site-brand" href="about.html">PORTFOLIO</a>
       <button type="button" class="site-nav__toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Open menu">
         <span class="visually-hidden">Open menu</span>
         <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -62,9 +70,19 @@
         <a href="projects.html">Projects &amp; Experience</a>
         <a href="coursework.html">Coursework</a>
         <a href="certifications.html" aria-current="page">Certifications</a>
-        <a href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand</a>
-        <button type="button" class="btn-theme" onclick="toggleDarkMode()">Theme</button>
+        <a href="about.html#recommendations">Recommendations</a>
+        <a href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer">Tech Consulting</a>
       </nav>
+      <button type="button" class="btn-theme theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" onclick="toggleDarkMode()">
+        <span class="theme-switch__track" aria-hidden="true">
+          <span class="theme-switch__thumb">
+            <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+            <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
+          </span>
+        </span>
+        <span class="theme-switch__label theme-switch__label--light" aria-hidden="true">Light mode</span>
+        <span class="theme-switch__label theme-switch__label--dark" aria-hidden="true">Dark mode</span>
+      </button>
     </div>
   </header>
 
@@ -77,13 +95,24 @@
           <p class="site-header-titles">Cybersecurity Analyst &middot; Software Developer &middot; AI Solutions Developer</p>
           <p class="site-header-uni">AI Solutions &nbsp;&middot;&nbsp; Cybersecurity &nbsp;&middot;&nbsp; Full-Stack Engineering &nbsp;&middot;&nbsp; Certifications</p>
           <p class="site-header-uni">B.S. Computer Information Systems &amp; Cybersecurity &nbsp;&middot;&nbsp; California State University, Chico &nbsp;&middot;&nbsp; 2026</p>
-          <div class="site-header-links">
-            <a class="btn-outline-academic" href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand Page</a>
-            <a class="btn-outline-academic" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn-outline-academic" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <div class="site-header-links site-header-links--primary">
+            <a class="btn-outline-academic" href="assets/docs/GeorgeAkaiResume.pdf" download="GeorgeAkaiResume.pdf">Resume (PDF)</a>
+            <a class="btn-outline-academic" href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer">My Tech Consulting</a>
             <a class="btn-outline-academic" href="mailto:georgeakaing@gmail.com">Email</a>
-            <a class="btn-outline-academic" href="assets/docs/GeorgeNResume.pdf" download="GeorgeNResume.pdf">Resume (PDF)</a>
-            <button type="button" id="print-pdf-btn" class="btn-outline-academic" onclick="downloadPortfolioPDF()">Download Portfolio PDF</button>
+          </div>
+          <div class="site-header-secondary">
+            <a class="site-header-secondary__link" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <a class="site-header-secondary__link" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.75 13.4V6.2H2.4v7.2h2.35zM3.58 5.22c.82 0 1.33-.55 1.33-1.23-.02-.7-.51-1.23-1.32-1.23S2.25 3.29 2.25 3.99c0 .68.51 1.23 1.31 1.23h.02zM13.6 13.4V9.27c0-2.21-1.18-3.24-2.76-3.24-1.27 0-1.84.7-2.16 1.19V6.2H6.33c.03.67 0 7.2 0 7.2h2.35V9.38c0-.21.02-.43.08-.58.17-.43.56-.87 1.21-.87.85 0 1.2.65 1.2 1.61v3.86h2.43z"/></svg>
+              LinkedIn
+            </a>
+            <button type="button" id="print-pdf-btn" class="site-header-secondary__link" onclick="downloadPortfolioPDF()">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+              Download Portfolio PDF
+            </button>
           </div>
         </div>
       </div>
@@ -91,12 +120,6 @@
   </div>
 
   <main class="content-wrap">
-    <p class="text-sm max-w-3xl mb-8 u-muted intro-lede no-rm">
-      Industry certifications and competitive credentials spanning security foundations, governance and compliance, vulnerability management, and cloud and AI security.
-      For full project write-ups and hands-on lab work, see
-      <a href="projects.html" class="underline link-accent">Projects &amp; Experience</a>.
-    </p>
-
     <!-- Certifications -->
     <section class="section-block" aria-labelledby="cert-heading">
       <p class="section-label">Credentials</p>
@@ -187,22 +210,22 @@
       </div>
 
       <div class="cert-grid">
-        <div class="cert-card">
+        <div id="cert-google" class="cert-card">
           <img src="assets/images/Screenshot 2024-11-20 004035.png" alt="Google Cybersecurity Certificate" />
           <h4 class="text-base font-heading text-accent">Google Cybersecurity Certificate</h4>
           <p class="text-sm u-muted">2023-2024 · Google / Coursera</p>
         </div>
-        <div class="cert-card">
+        <div id="cert-ncl" class="cert-card">
           <img src="assets/images/NCL%20Cert.png" alt="National Cyber League" />
           <h4 class="text-base font-heading text-accent">National Cyber League</h4>
           <p class="text-sm u-muted">Fall 2024</p>
         </div>
-        <div class="cert-card">
+        <div id="cert-qualys" class="cert-card">
           <img src="assets/images/Qualys.jpg" alt="Qualys Vulnerability Management, Detection and Response" />
           <h4 class="text-base font-heading text-accent">Qualys Vulnerability Management, Detection and Response</h4>
           <p class="text-sm u-muted">2025 · Qualys</p>
         </div>
-        <div class="cert-card">
+        <div id="cert-aws" class="cert-card">
           <img src="assets/images/AWS-Security.png" alt="AWS Security Fundamentals" />
           <h4 class="text-base font-heading text-accent">AWS Security Fundamentals</h4>
           <p class="text-sm u-muted">2025 · Amazon Web Services</p>
@@ -217,10 +240,10 @@
           <h4 class="text-base font-heading text-accent">Building Generative AI Solutions using AWS</h4>
           <p class="text-sm u-muted">2025 · Amazon Web Services</p>
         </div>
-        <div class="cert-card cert-upcoming">
+        <div id="cert-isc2" class="cert-card cert-upcoming">
           <span class="cert-upcoming-badge">Upcoming</span>
-          <img src="assets/images/ISC2-CGRC-Domain1.png" alt="ISC2 CGRC — Governance, Risk and Compliance" onclick="openModal(this.src)" class="cursor-pointer" />
-          <h4 class="text-base font-heading text-accent">ISC2 CGRC — Governance, Risk &amp; Compliance</h4>
+          <img src="assets/images/ISC2-CGRC-Domain1.png" alt="ISC2 CGRC: Governance, Risk and Compliance" onclick="openModal(this.src)" class="cursor-pointer" />
+          <h4 class="text-base font-heading text-accent">ISC2 CGRC: Governance, Risk &amp; Compliance</h4>
           <p class="text-sm u-muted">In progress · ISC2 · Domain 1: Security &amp; Privacy Governance, Risk Management, and Compliance</p>
         </div>
       </div>
@@ -234,9 +257,9 @@
   </div>
 
   <footer class="site-footer">
-    <p>Last updated: July 2026</p>
+    <p>Last updated: December 2026</p>
     <p class="motto"><strong>George Akai</strong>: What can I do today to make another person&apos;s day better? Smile, perhaps...</p>
-    <p class="text-xs mt-2 u-muted">George Akai &nbsp;&middot;&nbsp; georgeakaing@gmail.com &nbsp;&middot;&nbsp; Certifications</p>
+    <p class="text-xs mt-2 u-muted">Email: <a href="mailto:georgeakaing@gmail.com" class="link-accent">georgeakaing@gmail.com</a></p>
   </footer>
 
   <script src="assets/js/mobile-nav.js" defer></script>

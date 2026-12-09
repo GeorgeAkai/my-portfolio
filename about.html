@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="George Akai — Cybersecurity Analyst, Software Developer, and AI Solutions Developer. CompTIA Security+, hands-on security operations, Django, AWS Bedrock, React. B.S. Computer Information Systems &amp; Cybersecurity, Chico State 2026." />
+  <meta name="description" content="George Akai: Cybersecurity Analyst, Software Developer, and AI Solutions Developer. CompTIA Security+, hands-on security operations, Django, AWS Bedrock, React. B.S. Computer Information Systems &amp; Cybersecurity, Chico State 2026." />
   <meta property="og:title" content="George Akai | Cybersecurity Analyst &amp; Software Developer" />
   <meta property="og:description" content="Cybersecurity analyst and software developer with CompTIA Security+, hands-on InfoSec ops, and applied AI development on AWS. B.S. CIS &amp; Cybersecurity, Chico State 2026." />
   <meta property="og:type" content="website" />
@@ -22,11 +22,19 @@
         localStorage.setItem("theme", "dark");
       } else html.classList.remove("dark");
     })();
+    function syncThemeSwitch() {
+      var dark = document.documentElement.classList.contains("dark");
+      document.querySelectorAll(".theme-switch").forEach(function (b) {
+        b.setAttribute("aria-checked", dark ? "true" : "false");
+      });
+    }
     function toggleDarkMode() {
       var html = document.documentElement;
       var dark = html.classList.toggle("dark");
       localStorage.setItem("theme", dark ? "dark" : "light");
+      syncThemeSwitch();
     }
+    document.addEventListener("DOMContentLoaded", syncThemeSwitch);
     function downloadPortfolioPDF() {
       var html = document.documentElement;
       var wasDark = html.classList.contains("dark");
@@ -43,7 +51,7 @@
 <body class="portfolio-body min-h-screen">
   <header class="site-topbar sticky top-0 z-50">
     <div class="site-nav-inner">
-      <a class="site-brand" href="about.html">George Akai</a>
+      <a class="site-brand" href="about.html">PORTFOLIO</a>
       <button type="button" class="site-nav__toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Open menu">
         <span class="visually-hidden">Open menu</span>
         <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -53,9 +61,19 @@
         <a href="projects.html">Projects &amp; Experience</a>
         <a href="coursework.html">Coursework</a>
         <a href="certifications.html">Certifications</a>
-        <a href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand</a>
-        <button type="button" class="btn-theme" onclick="toggleDarkMode()">Theme</button>
+        <a href="about.html#recommendations">Recommendations</a>
+        <a href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer">Tech Consulting</a>
       </nav>
+      <button type="button" class="btn-theme theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" onclick="toggleDarkMode()">
+        <span class="theme-switch__track" aria-hidden="true">
+          <span class="theme-switch__thumb">
+            <svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+            <svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
+          </span>
+        </span>
+        <span class="theme-switch__label theme-switch__label--light" aria-hidden="true">Light mode</span>
+        <span class="theme-switch__label theme-switch__label--dark" aria-hidden="true">Dark mode</span>
+      </button>
     </div>
   </header>
 
@@ -68,13 +86,24 @@
           <p class="site-header-titles">Cybersecurity Analyst &middot; Software Developer &middot; AI Solutions Developer</p>
           <p class="text-sm font-semibold mt-1 u-muted">CompTIA Security+ &nbsp;&middot;&nbsp; AWS AI &amp; Security &nbsp;&middot;&nbsp; Qualys VMDR</p>
           <p class="site-header-uni">B.S. Computer Information Systems &amp; Cybersecurity &nbsp;&middot;&nbsp; California State University, Chico &nbsp;&middot;&nbsp; 2026</p>
-          <div class="site-header-links">
-            <a class="btn-outline-academic" href="https://about-george-akai.vercel.app" target="_blank" rel="noopener noreferrer">Personal Brand Page</a>
-            <a class="btn-outline-academic" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn-outline-academic" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <div class="site-header-links site-header-links--primary">
+            <a class="btn-outline-academic" href="assets/docs/GeorgeAkaiResume.pdf" download="GeorgeAkaiResume.pdf">Resume (PDF)</a>
+            <a class="btn-outline-academic" href="https://georgeakaitechconsulting.com" target="_blank" rel="noopener noreferrer">My Tech Consulting</a>
             <a class="btn-outline-academic" href="mailto:georgeakaing@gmail.com">Email</a>
-            <a class="btn-outline-academic" href="assets/docs/GeorgeNResume.pdf" download="GeorgeNResume.pdf">Resume (PDF)</a>
-            <button type="button" id="print-pdf-btn" class="btn-outline-academic" onclick="downloadPortfolioPDF()">Download Portfolio PDF</button>
+          </div>
+          <div class="site-header-secondary">
+            <a class="site-header-secondary__link" href="https://github.com/GeorgeAkai" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <a class="site-header-secondary__link" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.75 13.4V6.2H2.4v7.2h2.35zM3.58 5.22c.82 0 1.33-.55 1.33-1.23-.02-.7-.51-1.23-1.32-1.23S2.25 3.29 2.25 3.99c0 .68.51 1.23 1.31 1.23h.02zM13.6 13.4V9.27c0-2.21-1.18-3.24-2.76-3.24-1.27 0-1.84.7-2.16 1.19V6.2H6.33c.03.67 0 7.2 0 7.2h2.35V9.38c0-.21.02-.43.08-.58.17-.43.56-.87 1.21-.87.85 0 1.2.65 1.2 1.61v3.86h2.43z"/></svg>
+              LinkedIn
+            </a>
+            <button type="button" id="print-pdf-btn" class="site-header-secondary__link" onclick="downloadPortfolioPDF()">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+              Download Portfolio PDF
+            </button>
           </div>
         </div>
       </div>
@@ -89,7 +118,7 @@
       <div class="academic-card">
         <p class="text-base leading-relaxed text-balance u-text">
           <strong>CompTIA Security+ certified</strong> cybersecurity analyst and software developer with hands-on experience spanning enterprise security operations and large-scale IT rollouts.
-          Proven track record of modernizing infrastructure and managing risk — deploying <strong>300+ Windows 11 PCs</strong> two weeks ahead of schedule and accelerating vulnerability remediation by <strong>15% via Qualys VMDR</strong>.
+          Proven track record of modernizing infrastructure and managing risk, deploying <strong>300+ Windows 11 PCs</strong> two weeks ahead of schedule and accelerating vulnerability remediation by <strong>15% via Qualys VMDR</strong>.
           Builds at the intersection of security operations, full-stack development, and AI: from CISA advisory monitoring, RBAC access reviews, and DMARC compliance communications to production Django apps on AWS and AI-assisted forensics tooling.
           Skilled in Linux, scripting, and endpoint management; dedicated to balancing robust security controls with business needs to drive efficient, secure, and resilient operations.
           See <a href="projects.html" class="underline link-accent">Projects &amp; Experience</a> for full project write-ups, certifications, and hands-on lab work.
@@ -103,107 +132,74 @@
       <p class="section-label">Background</p>
       <h2 class="section-title">Education</h2>
       <ul class="list-academic u-text">
-        <li><strong>B.S. Computer Information Systems</strong>, California State University, Chico &mdash; Aug 2021–May 2026. Dean's List Honor Student, Fall 2025.</li>
-        <li><strong>A.S. Computer Information Systems</strong>, Butte Community College &mdash; 2022–2024. Honor Student, Fall 2022.</li>
+        <li><strong>B.S. Computer Information Systems</strong>, California State University, Chico, Aug 2021–May 2026. Dean's List Honor Student, Fall 2025.</li>
+        <li><strong>A.S. Computer Information Systems</strong>, Butte Community College, 2022–2024. Honor Student, Fall 2022.</li>
         <li><strong>Relevant coursework:</strong> Digital Forensics, Network Forensics, Network Security, Web Application Security, Database Systems, Software Development. See the <a href="coursework.html" class="underline link-accent">Coursework</a> page for topic-level detail.</li>
         <li><strong>Campus activities:</strong> Information Security Office (analyst assistant, Feb–Jun 2025); IT Support Services (deployment technician, Jun–Aug 2025); usr0 cybersecurity club.</li>
       </ul>
     </section>
 
-    <section class="section-block no-rm">
-      <p class="section-label">Trajectory</p>
-      <h2 class="section-title">Cybersecurity journey</h2>
+    <div class="section-divider" role="presentation"></div>
+
+    <section class="section-block no-rm" aria-labelledby="trajectory-heading">
+      <p class="section-label">Trajectory &middot; 2023&ndash;2026</p>
+      <h2 id="trajectory-heading" class="section-title">Experience &amp; Technical Trajectory</h2>
       <p class="text-sm u-muted mb-4 max-w-3xl">
-        Interest in cybersecurity grew through certificates, competition, platform training, and campus security operations.
+        Security and AI work, in one timeline: certificates and competition first, then campus security operations and IT, then applied AI and forensics tooling.
       </p>
       <div class="timeline-item">
-        <div class="timeline-date">2023-2024</div>
-        <p class="text-sm u-muted">Google Cybersecurity Certificate.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2024</div>
-        <p class="text-sm u-muted">National Cyber League.</p>
+        <div class="timeline-date">2023&ndash;2024</div>
+        <ul class="trajectory-list text-sm u-muted">
+          <li><span class="trajectory-tag">Security</span>Google Cybersecurity Certificate.</li>
+          <li><span class="trajectory-tag">Security</span>National Cyber League (Fall 2024): red-team-oriented challenges and skill application.</li>
+        </ul>
       </div>
       <div class="timeline-item">
         <div class="timeline-date">2025</div>
-        <div class="text-sm u-muted space-y-2">
-          <p>Digital Forensics course.</p>
-          <p>Qualys Vulnerability Management, Detection and Response; AWS Security Fundamentals; Securing Generative AI on AWS.</p>
-          <p><strong>Information Security Analyst Assistant</strong> at Chico State (Feb–Jun 2025): Qualys VMDR vulnerability reporting, RBAC user access reviews, DMARC compliance communications, CISA advisory and CVE monitoring, patching follow-up, and security awareness tracking. Improved vulnerability remediation efficiency by 15%; worked directly with the CISSP-qualified ISO and Risk Management Officer.</p>
-          <p><strong>Computer Deployment Technician</strong> at Chico State IT Support (Jun–Aug 2025): Deployed, imaged, and configured 300+ Windows 11 PCs using Microsoft Deployment Toolkit — completing the campus PC-as-a-Service rollout two weeks ahead of schedule.</p>
-        </div>
+        <ul class="trajectory-list text-sm u-muted">
+          <li><span class="trajectory-tag">Security</span><strong>Information Security Analyst Assistant</strong> at Chico State (Feb&ndash;Jun 2025): Qualys VMDR vulnerability reporting, RBAC user access reviews, DMARC compliance communications, CISA advisory and CVE monitoring, patching follow-up, and security awareness tracking. Improved vulnerability remediation efficiency by <strong>15%</strong>; worked directly with the CISSP-qualified ISO and Risk Management Officer.</li>
+          <li><span class="trajectory-tag">IT</span><strong>Computer Deployment Technician</strong> at Chico State IT Support (Jun&ndash;Aug 2025): Deployed, imaged, and configured <strong>300+ Windows 11 PCs</strong> using Microsoft Deployment Toolkit, completing the campus PC-as-a-Service rollout <strong>two weeks ahead of schedule</strong>.</li>
+          <li><span class="trajectory-tag">AI</span>AI Summer Camp at Cal Poly San Luis Obispo; built an AI solution for Humboldt University with team <em>Humboldt Helpers</em>.</li>
+          <li><span class="trajectory-tag">Learning</span>Digital Forensics course; Qualys VMDR; AWS Security Fundamentals; Securing Generative AI on AWS; Building Generative AI Solutions with Amazon Bedrock.</li>
+        </ul>
       </div>
       <div class="timeline-item">
         <div class="timeline-date">2026</div>
-        <div class="text-sm u-muted space-y-2">
-          <p>CompTIA Security+ (Continuing Education).</p>
-          <p>Network Forensics course.</p>
-          <p><strong>ISC2 CGRC</strong> (Governance, Risk &amp; Compliance) certification <em>in progress</em>.</p>
-        </div>
+        <ul class="trajectory-list text-sm u-muted">
+          <li><span class="trajectory-tag">AI</span>Building an AI-enhanced digital forensics platform so security analysts can find artifacts faster.</li>
+          <li><span class="trajectory-tag">AI</span>MCP server to connect an app with an AI agent.</li>
+          <li><span class="trajectory-tag">Security</span>CompTIA Security+ (Continuing Education); Network Forensics course; <strong>ISC2 CGRC</strong> (Governance, Risk &amp; Compliance) <em>in progress</em>.</li>
+        </ul>
       </div>
       <div class="timeline-item">
         <div class="timeline-date">Community</div>
         <p class="text-sm u-muted">Member of the usr0 cybersecurity club.</p>
-      </div>
-    </section>
-
-    <section class="section-block no-rm">
-      <p class="section-label">Trajectory</p>
-      <h2 class="section-title">AI journey</h2>
-      <div class="timeline-item">
-        <div class="timeline-date">2025</div>
-        <div class="text-sm u-muted space-y-2">
-          <p>
-            AI Summer Camp at Cal Poly San Luis Obispo; built an AI solution for Humboldt University with team
-            <em>Humboldt Helpers</em>.
-          </p>
-          <p>Building Generative AI Solutions with Amazon Bedrock.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026</div>
-        <div class="text-sm u-muted space-y-2">
-          <p>Building an AI-enhanced digital forensics platform so security analysts can find artifacts faster.</p>
-          <p>MCP server to connect an app with an AI agent.</p>
-        </div>
       </div>
       <p class="text-sm mt-4 u-muted max-w-3xl">
         See <a href="projects.html" class="underline link-accent">Projects &amp; Experience</a> for full project write-ups.
       </p>
     </section>
 
-    <section class="section-block">
+    <section class="section-block no-rm" aria-labelledby="creds-heading">
       <p class="section-label">Credentials &amp; competition</p>
-      <h2 class="section-title">Certifications &amp; competitive experience</h2>
-      <div class="timeline-item">
-        <div class="timeline-date">2023-2024</div>
-        <p class="text-sm u-muted">Google Cybersecurity Certificate, pursued in 2023 and 2024.</p>
+      <h2 id="creds-heading" class="section-title">Certifications &amp; competitive experience</h2>
+      <div class="credential-pills">
+        <a class="credential-pill" href="assets/docs/CompTIA-Security-Plus-ce-certificate.pdf" target="_blank" rel="noopener noreferrer">CompTIA Security+ (CE) <span class="credential-pill__meta">PDF</span></a>
+        <a class="credential-pill credential-pill--progress" href="certifications.html#cert-isc2">ISC2 CGRC <span class="credential-pill__meta">In progress</span></a>
+        <a class="credential-pill" href="certifications.html#cert-qualys">Qualys VMDR</a>
+        <a class="credential-pill" href="certifications.html#cert-aws">AWS Security &amp; GenAI</a>
+        <a class="credential-pill" href="certifications.html#cert-google">Google Cybersecurity Certificate</a>
+        <a class="credential-pill" href="certifications.html#cert-ncl">National Cyber League</a>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Fall 2024</div>
-        <p class="text-sm u-muted">National Cyber League: red-team-oriented challenges and skill application.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2025</div>
-        <p class="text-sm u-muted">
-          <strong>Qualys</strong> — Vulnerability Management, Detection and Response (2025). Listed with other credentials on the
-          <a href="certifications.html" class="underline font-semibold link-accent">Certifications</a> page.
-        </p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2026</div>
-        <p class="text-sm u-muted">
-          <strong>CompTIA Security+ (Continuing Education)</strong> — industry-recognized baseline for core security skills (threats, architecture, operations, GRC). Official certificate PDF:
-          <a href="certifications.html#comptia-security-plus" class="underline font-semibold link-accent">portfolio link</a>
-          ·
-          <a class="underline font-semibold link-accent" href="assets/docs/CompTIA-Security-Plus-ce-certificate.pdf" target="_blank" rel="noopener noreferrer">direct PDF</a>.
-        </p>
-      </div>
+      <p class="text-sm mt-3">
+        <a href="certifications.html" class="underline font-semibold link-accent">View all certifications &rarr;</a>
+      </p>
     </section>
 
-    <section class="section-block">
-      <p class="section-label">Scholarly focus</p>
-      <h2 class="section-title">Research interests</h2>
+    <section class="section-block no-rm" aria-labelledby="focus-heading">
+      <p class="section-label">Focus</p>
+      <h2 id="focus-heading" class="section-title">Focus &amp; Core Principles</h2>
+      <p class="text-xs font-semibold uppercase tracking-wide u-muted mb-2">Research interests</p>
       <div class="research-grid">
         <div class="research-chip">Digital forensics</div>
         <div class="research-chip">Network forensics</div>
@@ -213,30 +209,50 @@
         <div class="research-chip">Secure AI development</div>
         <div class="research-chip">Web application security</div>
       </div>
-      <p class="text-xs mt-3 u-muted">These interests frame ongoing study and project direction; they complement coursework in CIS, cybersecurity, and AI.</p>
+      <p class="text-xs font-semibold uppercase tracking-wide u-muted mt-6 mb-2">Core principles</p>
+      <ul class="principles-list u-text">
+        <li><strong>Risk Assessment:</strong> Prioritize the threats that matter and recommend practical mitigations that protect critical systems without slowing the business.</li>
+        <li><strong>Systems Security:</strong> Build layered, monitored, and recoverable systems that stay reliable under pressure.</li>
+        <li><strong>Secure Web Development:</strong> Ship web apps that are secure and accessible from the start, with secure coding and OWASP-aligned testing.</li>
+        <li><strong>Secure AI Development:</strong> Design AI that streamlines workflows while protecting private data through privacy-by-design and transparent safeguards.</li>
+      </ul>
     </section>
 
-    <section class="section-block">
-      <p class="section-label">Goals</p>
-      <h2 class="section-title">Professional objectives</h2>
-      <div class="objectives-grid">
-        <div class="objective-mini">
-          <h4>Risk assessment</h4>
-          <p>To assess and prioritize risks so organizations can make informed security decisions without slowing business momentum. Identify likely threats, measure impact, and recommend practical mitigation that protects critical systems and supports long-term goals.</p>
+    <div class="section-divider" role="presentation"></div>
+
+    <section class="section-block no-rm" id="recommendations" aria-labelledby="recs-heading">
+      <p class="section-label">References</p>
+      <h2 id="recs-heading" class="section-title">Recommendations</h2>
+      <p class="text-sm mb-4 u-muted">Letters from colleagues I've worked with at California State University, Chico. Contact details for each recommender are available on request.</p>
+
+      <article class="academic-card recommendation">
+        <header class="recommendation__header">
+          <h3>Keith Bruce</h3>
+          <p class="text-sm u-muted">Desktop Engineer &middot; IT Support Services, California State University, Chico</p>
+        </header>
+        <div class="read-more-block recommendation__body u-text">
+          <p>Dear Hiring Committee,</p>
+          <p>I am pleased to recommend George Akai. I have known him since the summer of 2025, when he joined our team at Chico State Information Technology Support Services as a Computer Deployment Technician, and I also had the pleasure of taking a class with him.</p>
+          <p>During his time at IT Support Services, he was instrumental in deploying 300+ new computers across campus labs during the PC as a Service refresh project, working alongside me and other team members. He documented all the necessary deployment information in our IT Service Management platform and handled inventory management alongside our inventory team, tracking assets using Microsoft Excel and our ITSM platform. He also assisted in deploying new laptops and peripherals to end users, making sure their profiles and data were ready to use on the new machines. He often worked independently and supervised the work of other student employees to ensure my standards of deployment were met. He did all of this with minimal training and in a very short timeframe, demonstrating his ability to quickly pick up projects and make them his own.</p>
+          <p>Before joining us, George worked with the Information Security department at Chico State, where he contributed to Vulnerability Management and Identity and Access Reviews across all campus departments to review Role-Based Access Control. This work translated very well into his focus at school, information security.</p>
+          <p>I had the pleasure of taking a shell scripting course with George, and through his projects he demonstrated keen insight into security vulnerability processing. He aligned his coursework with a real need he had for data processing and showcased his work in a professional presentation. I trust that George would use this knowledge to automate processes and increase efficiency in any organization.</p>
+          <p>George is a professional communicator, punctual, and demonstrates hard work and teamwork. He is also incredibly personable; there was hardly a time when we were walking around campus that he didn't have a personal connection with someone, even if our walk was only a minute long.</p>
+          <p>Best regards,<br />Keith Bruce<br />Desktop Engineer, Chico State</p>
         </div>
-        <div class="objective-mini">
-          <h4>Systems security</h4>
-          <p>To help teams build secure, available, and recoverable systems that stay reliable under pressure. Apply layered controls, monitor for anomalies, and support recovery planning against evolving and advanced threats.</p>
+      </article>
+
+      <article class="academic-card recommendation">
+        <header class="recommendation__header">
+          <h3>Obioha Ogbonna, M.S., CISM</h3>
+          <p class="text-sm u-muted">Information Security Risk Auditor &middot; former colleague, Information Security Office, California State University, Chico</p>
+        </header>
+        <div class="read-more-block recommendation__body u-text">
+          <p>Dear Hiring Committee:</p>
+          <p>I am pleased to recommend George Akai. I know George through our work together at Chico State, where we collaborated as colleagues in the Information Security department. During that time, I found him reliable, professional, and easy to work with. He approached assignments thoughtfully, communicated clearly, and followed through on his responsibilities.</p>
+          <p>George's combination of technical aptitude, sound judgment, and service-minded approach would serve him well in any IT or information security environment. He works constructively with others, responds calmly when issues arise, and remains focused on practical solutions for the people who rely on technology. Based on my experience working with him, I recommend George and believe he would be a dependable addition to any IT team.</p>
+          <p>Sincerely,<br />Obioha Ogbonna, M.S., CISM<br />Information Security Risk Auditor</p>
         </div>
-        <div class="objective-mini">
-          <h4>Secure web development</h4>
-          <p>To build web applications with security and accessibility from the start: secure coding, OWASP-aligned testing, and standards-aligned delivery with intuitive, inclusive, high-performing user experiences.</p>
-        </div>
-        <div class="objective-mini objective-span-3">
-          <h4>Secure AI development</h4>
-          <p>To design AI solutions that improve UI/UX while protecting private data and user trust, with privacy-by-design, ethical safeguards, and transparent decision-making to streamline workflows and empower users.</p>
-        </div>
-      </div>
+      </article>
     </section>
 
     <div class="section-divider" role="presentation"></div>
@@ -247,15 +263,15 @@
       <div class="site-header-links mt-4 justify-center">
         <a class="btn-outline-academic" href="mailto:georgeakaing@gmail.com">georgeakaing@gmail.com</a>
         <a class="btn-outline-academic" href="https://www.linkedin.com/in/george-akai-91a41022b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn-outline-academic" href="assets/docs/GeorgeNResume.pdf" download="GeorgeNResume.pdf">Resume (PDF)</a>
+        <a class="btn-outline-academic" href="assets/docs/GeorgeAkaiResume.pdf" download="GeorgeAkaiResume.pdf">Resume (PDF)</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Last updated: June 2026</p>
+    <p>Last updated: December 2026</p>
     <p class="motto">What can I do today to make another person&apos;s life better? Smile, perhaps...</p>
-    <p class="text-xs mt-2 u-muted">George Akai &nbsp;&middot;&nbsp; georgeakaing@gmail.com</p>
+    <p class="text-xs mt-2 u-muted">Email: <a href="mailto:georgeakaing@gmail.com" class="link-accent">georgeakaing@gmail.com</a></p>
   </footer>
 
   <script src="assets/js/mobile-nav.js" defer></script>

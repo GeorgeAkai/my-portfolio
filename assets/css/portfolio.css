@@ -212,6 +212,11 @@ html.dark .site-topbar {
   gap: 0.5rem 1rem;
 }
 
+/* Theme switch sits beside the links (desktop) and in the header bar (mobile). */
+.site-nav-links {
+  margin-left: auto;
+}
+
 .site-nav-links a {
   color: rgba(255, 255, 255, 0.92) !important;
   font-size: 0.875rem;
@@ -240,6 +245,77 @@ html.dark .site-topbar {
 
 .btn-theme:hover {
   background: rgba(255, 255, 255, 0.22);
+}
+
+/* Theme toggle switch: label + icon reflect the current mode */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+html.dark .theme-switch__track {
+  background: #3b82f6;
+}
+
+html.dark .theme-switch__thumb {
+  transform: translateX(1rem);
+  color: #1e3a8a;
+}
+
+.theme-switch__icon--moon,
+html.dark .theme-switch__icon--sun,
+.theme-switch__label--dark,
+html.dark .theme-switch__label--light {
+  display: none;
+}
+
+html.dark .theme-switch__icon--moon,
+html.dark .theme-switch__label--dark {
+  display: inline;
+}
+
+.theme-switch__label {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__track,
+  .theme-switch__thumb {
+    transition: none;
+  }
 }
 
 /* Shared header strip */
@@ -277,7 +353,8 @@ html.dark .site-topbar {
     max-width: 100%;
   }
 
-  .site-header-links {
+  .site-header-links,
+  .site-header-secondary {
     justify-content: center;
   }
 }
@@ -316,6 +393,159 @@ html.dark .site-topbar {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
+}
+
+.site-header-links--primary {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 479px) {
+  .site-header-links--primary {
+    flex-wrap: wrap;
+  }
+}
+
+.site-header-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.6rem;
+}
+
+.site-header-secondary__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-header-secondary__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-header-secondary__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* About: unified trajectory timeline */
+.trajectory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trajectory-list li {
+  margin-bottom: 0.5rem;
+}
+
+.trajectory-list li:last-child {
+  margin-bottom: 0;
+}
+
+.trajectory-tag {
+  display: inline-block;
+  min-width: 4.4rem;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  vertical-align: 0.1em;
+  color: var(--accent);
+  background: rgba(45, 108, 223, 0.1);
+  border: 1px solid rgba(45, 108, 223, 0.2);
+}
+
+/* About: credential pills */
+.credential-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.credential-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.credential-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.credential-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.credential-pill__meta {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.4rem;
+  border-radius: 9999px;
+  background: rgba(45, 108, 223, 0.12);
+  color: var(--accent);
+}
+
+.credential-pill--progress {
+  border-style: dashed;
+}
+
+/* About: core principles */
+.principles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.principles-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.principles-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent);
 }
 
 .btn-outline-academic {
@@ -397,6 +627,31 @@ html.dark .btn-outline-academic:hover {
   font-size: 1.0625rem;
   margin-bottom: 0.5rem;
   color: var(--text);
+}
+
+/* Recommendation letters */
+.recommendation {
+  border-left: 3px solid var(--accent);
+}
+
+.recommendation__header {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.recommendation__header h3 {
+  margin-bottom: 0.15rem;
+}
+
+.recommendation__body p {
+  font-size: 0.9375rem;
+  line-height: var(--lh-body);
+  margin-bottom: 0.75rem;
+}
+
+.recommendation__body p:last-child {
+  margin-bottom: 0;
 }
 
 /* Badges */
@@ -778,6 +1033,160 @@ html.dark .homelab-panel__dot {
 
 .homelab-panel__tools li::marker {
   color: var(--accent);
+}
+
+/* Compact home lab grid: uniform 3x2 (desktop) / 2x3 (tablet) tiles */
+.homelab-dashboard--compact {
+  gap: 0.75rem;
+}
+
+.homelab-dashboard--compact .homelab-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.85rem 0.85rem;
+}
+
+.homelab-dashboard--compact .homelab-panel__viz {
+  height: 3.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.homelab-dashboard--compact .homelab-panel__viz--compact {
+  max-width: none;
+}
+
+.homelab-dashboard--compact .homelab-panel__screenshot {
+  height: 3.75rem;
+}
+
+.homelab-dashboard--compact .homelab-panel__title {
+  font-size: 0.975rem;
+}
+
+.homelab-panel__tools--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  list-style: none;
+  margin: 0.4rem 0 0 1.25rem;
+  font-size: 0.75rem;
+}
+
+.homelab-panel__tools--inline li {
+  margin: 0;
+}
+
+/* Featured work: category filter pills */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-pill {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-pill:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.filter-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Filtered-out cards (class display rules would otherwise override [hidden]) */
+@media screen {
+  .project-card-academic[hidden],
+  .archive-accordion[hidden] {
+    display: none !important;
+  }
+}
+
+/* Archived / early projects accordion */
+.archive-accordion {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.archive-accordion__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.archive-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive-accordion__summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.archive-accordion[open] > .archive-accordion__summary::before {
+  transform: rotate(45deg);
+}
+
+.archive-accordion__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.archive-accordion__count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(45, 108, 223, 0.12);
+  color: var(--accent);
+}
+
+.archive-accordion__note {
+  padding: 0 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.archive-accordion > .project-grid {
+  padding: 0 1.1rem 1.1rem;
+}
+
+.filter-empty {
+  margin-top: 1rem;
 }
 
 /* Objectives mini cards */
@@ -1363,11 +1772,16 @@ svg {
 
   .site-nav-inner {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    gap: 0.5rem 0.75rem;
+    gap: 0.5rem 0.6rem;
     padding: 0.65rem 0.875rem;
   }
+
+  .site-brand { grid-column: 1; grid-row: 1; }
+  .theme-switch { grid-column: 2; grid-row: 1; min-height: var(--tap-min); }
+  .site-nav__toggle { grid-column: 3; grid-row: 1; }
+  .site-nav-links { grid-row: 2; margin-left: 0; }
 
   .site-brand {
     font-size: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
@@ -1406,12 +1820,12 @@ svg {
     border-bottom-color: transparent;
   }
 
-  .site-nav-links .btn-theme {
-    margin-top: 0.25rem;
-    justify-content: center;
-    min-height: var(--tap-min);
-    width: 100%;
-  }
+}
+
+/* Very narrow phones: icon-only switch (screen readers still get "Dark mode" switch) */
+@media (max-width: 359px) {
+  .theme-switch__label { display: none !important; }
+  .theme-switch { padding: 0.3rem 0.45rem; }
 }
 
 @media (min-width: 640px) {
@@ -1538,13 +1952,14 @@ svg {
   :root,
   html,
   html.dark {
-    --bg: #ffffff;
-    --card-bg: #f9fafb;
-    --card-border: #e5e7eb;
+    --bg-page: #ffffff;
+    --bg-card: #f9fafb;
+    --border: #e5e7eb;
     --text: #111827;
     --muted: #4b5563;
     --accent: #2d6cdf;
-    --border-color: #e5e7eb;
+    --shadow: none;
+    --shadow-lg: none;
     color-scheme: light;
   }
 
@@ -1575,25 +1990,102 @@ svg {
   .project-grid.cols-2 { grid-template-columns: 1fr !important; }
 
   .homelab-dashboard {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
   }
 
   .cert-grid {
     grid-template-columns: repeat(3, 1fr) !important;
   }
 
+  .filter-pills,
+  .filter-empty,
+  .archive-accordion__summary::before { display: none !important; }
+
+  .archive-accordion { border: none !important; background: none !important; margin-top: 0.6rem !important; }
+  .archive-accordion__summary { padding: 0 0 0.3rem !important; }
+  .archive-accordion__note { padding: 0 !important; }
+  .archive-accordion > .project-grid { padding: 0 !important; }
+
   /* ── Videos can't print — hide them ─── */
   video { display: none !important; }
 
-  /* ── Page break control ─── */
-  .project-card-academic,
-  .cert-highlight,
+  /* ── Page break control ───
+     Project cards are long once "Read more" content is expanded, so they are
+     allowed to split across pages; keeping them whole pushed each card onto
+     its own page and left large blank gaps. Only small units stay intact. */
+  @page { size: Letter; margin: 0.45in 0.5in; }
+
+  .project-card-academic {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    break-inside: auto;
+    page-break-inside: auto;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Grid items fragment poorly in print; flow cards as plain blocks. */
+  .project-grid,
+  .project-grid.cols-2 { display: block !important; }
+
+  .project-card-academic .project-thumb {
+    display: block;
+    max-height: 2.1in;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .project-card-academic .project-body,
+  .project-card-academic .project-card__summary { break-before: avoid; page-break-before: avoid; }
+
+  .project-card-academic .project-body { padding: 0.7rem 0.9rem !important; }
+
+  /* Nested flex columns don't fragment cleanly; use block flow in print. */
+  .project-card-academic .project-body,
+  .project-card__summary,
+  .project-card__details,
+  .project-card__details[hidden] { display: block !important; }
+
+  .project-card__summary > * + *,
+  .project-card__details > * + * { margin-top: 0.4rem; }
+
+  .project-card-academic li,
+  .project-card-academic .badge-row,
+  .project-card-academic img,
   .homelab-panel,
   .objective-mini { break-inside: avoid; page-break-inside: avoid; }
 
-  .section-block { break-before: auto; }
+  .project-card-academic h3,
+  .cert-learned-title,
+  .project-abstract,
+  .key-contrib-label,
+  .section-label,
+  .section-title { break-after: avoid; page-break-after: avoid; }
 
-  .section-divider { break-after: avoid; }
+  .project-narrative,
+  .project-abstract { orphans: 3; widows: 3; }
+
+  .project-grid,
+  .homelab-dashboard,
+  .cert-grid { gap: 0.6rem !important; }
+
+  .section-block { break-before: auto; margin-bottom: 1rem !important; }
+
+  .section-divider { break-after: avoid; margin: 0.6rem 0 !important; }
+
+  /* The featured cert card is taller than a page; let it flow, but keep its badge image whole. */
+  .cert-highlight { break-inside: auto; }
+  .cert-highlight img, .cert-learned li, .cert-card { break-inside: avoid; page-break-inside: avoid; }
+  .cert-grid { display: block !important; }
+  .cert-grid .cert-card { display: inline-block; width: 32%; margin: 0 0.5% 0.5rem 0; vertical-align: top; }
+
+  /* Short sections (e.g. "Get in touch") stay whole instead of spilling onto a near-empty page. */
+  .section-block.text-center { break-inside: avoid; }
+  .timeline-date { break-after: avoid; page-break-after: avoid; }
+  .trajectory-list li, .principles-list li, .credential-pills { break-inside: avoid; }
+  .objectives-grid { gap: 0.5rem !important; }
 
   /* ── Clean backgrounds ─── */
   body,
