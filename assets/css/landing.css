@@ -1171,8 +1171,22 @@ html.dark .lp-tech__item img.invert-full-dark {
   margin-top: 1rem;
 }
 
+.lp-tech-group + .lp-tech-group {
+  margin-top: 3.25rem;
+}
+
 .lp-btn:disabled {
   opacity: 0.7;
   cursor: wait;
   transform: none;
+}
+
+/* Logos with a separate dark-mode file */
+.lp-tech__item img.show-dark,
+html.dark .lp-tech__item img.show-light {
+  display: none;
+}
+
+html.dark .lp-tech__item img.show-dark {
+  display: block;
 }
