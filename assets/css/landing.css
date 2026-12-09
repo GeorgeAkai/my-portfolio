@@ -541,7 +541,7 @@ html.dark .lp-stat--filled {
 /* ---------- Tech grid ---------- */
 .lp-tech {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
   gap: 0.85rem;
   margin-top: 2.25rem;
 }
@@ -1150,4 +1150,29 @@ html.dark .lp-tech__item img.invert-full-dark {
 
 .site-nav-links a[aria-current="page"] {
   border-bottom-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Tech stack grouped by domain */
+.lp-tech-group {
+  margin-top: 2.25rem;
+  text-align: left;
+}
+
+.portfolio-body .lp-tech-group__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lp-tech-group .lp-tech {
+  margin-top: 1rem;
+}
+
+.lp-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
 }
